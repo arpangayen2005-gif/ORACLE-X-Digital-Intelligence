@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORACLE X — browser-based digital investigation simulator">
+  <title>ORACLE X | Intelligence Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Oracle X home">
+        <span class="brand-mark">O<span>×</span></span>
+        <span><b>ORACLE</b><small>INTELLIGENCE SUITE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Command center</button>
+        <button class="nav-item" data-view="investigations"><span>◎</span> Investigations <em id="navCaseCount">0</em></button>
+        <button class="nav-item" data-view="evidence"><span>▤</span> Evidence vault</button>
+        <button class="nav-item" data-view="analyzer"><span>⌁</span> Intelligence analyzer</button>
+        <button class="nav-item" data-view="network"><span>⌘</span> Network map</button>
+        <button class="nav-item" data-view="timeline"><span>◷</span> Timeline</button>
+        <button class="nav-item" data-view="reports"><span>▧</span> Reports</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="system-card"><span class="pulse"></span><div><b>LOCAL SYSTEM</b><small>All data stays in this browser</small></div></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="crumb"><span>ORACLE X</span><i>/</i><b id="pageName">Command center</b></div>
+        <div class="top-actions"><span class="local-tag"><span class="pulse"></span> LOCAL SIMULATION</span><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button><div class="avatar">AG</div></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">INTELLIGENCE OPERATIONS / OVERVIEW</div><h1>Command center<span class="accent">.</span></h1><p>Welcome back, Analyst. Here's your investigation overview.</p></div>
+            <button class="primary-btn" data-action="new-case">＋ New investigation</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>ACTIVE INVESTIGATIONS</span><span class="stat-icon cyan">◎</span></div><strong id="statActive">0</strong><small><span class="positive">●</span> Current workspace</small></article>
+            <article class="stat-card"><div class="stat-top"><span>EVIDENCE ITEMS</span><span class="stat-icon violet">▤</span></div><strong id="statEvidence">0</strong><small>Stored in evidence vault</small></article>
+            <article class="stat-card"><div class="stat-top"><span>HIGH-RISK FLAGS</span><span class="stat-icon amber">⚑</span></div><strong id="statRisk">0</strong><small>Rule-based indicators</small></article>
+            <article class="stat-card"><div class="stat-top"><span>ACTIVITY EVENTS</span><span class="stat-icon green">⌁</span></div><strong id="statActivity">0</strong><small>Recorded workspace actions</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel wide"><div class="panel-head"><div><div class="eyebrow">WORKSPACE STATUS</div><h2>Investigation activity</h2></div><span class="subtle-pill">LAST 7 DAYS</span></div><div class="chart-wrap"><canvas id="activityChart" height="180" aria-label="Activity chart"></canvas></div></article>
+            <article class="panel"><div class="panel-head"><div><div class="eyebrow">OVERVIEW</div><h2>Risk distribution</h2></div></div><div id="riskDonut" class="donut-wrap"></div><div class="legend"><span><i class="dot low"></i>Low</span><span><i class="dot medium"></i>Medium</span><span><i class="dot high"></i>High</span></div></article>
+            <article class="panel wide"><div class="panel-head"><div><div class="eyebrow">RECENT WORK</div><h2>Latest investigations</h2></div><button class="text-btn" data-view="investigations">View all →</button></div><div id="recentCases" class="case-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><div class="eyebrow">LIVE FEED</div><h2>Recent activity</h2></div><span class="live-label"><i></i> LIVE</span></div><div id="activityFeed" class="activity-feed"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-investigations">
+          <div class="page-heading"><div><div class="eyebrow">CASE MANAGEMENT</div><h1>Investigations<span class="accent">.</span></h1><p>Create and manage your investigation workspace.</p></div><button class="primary-btn" data-action="new-case">＋ New investigation</button></div>
+          <div class="toolbar"><input id="caseSearch" class="search-input" placeholder="Search investigations..." type="search"><select id="caseFilter"><option value="all">All statuses</option><option>Active</option><option>Under review</option><option>Closed</option></select></div>
+          <div id="caseGrid" class="case-grid"></div>
+        </section>
+
+        <section class="view" id="view-evidence">
+          <div class="page-heading"><div><div class="eyebrow">DIGITAL ASSET MANAGEMENT</div><h1>Evidence vault<span class="accent">.</span></h1><p>Store and organise files for your local simulated investigations.</p></div><button class="primary-btn" id="uploadEvidenceBtn">↑ Upload evidence</button></div>
+          <div class="notice"><b>Privacy note</b> Files are processed locally in your browser. This demo does not upload evidence to a server or establish legal authenticity.</div>
+          <input id="evidenceInput" type="file" multiple hidden>
+          <div class="toolbar"><input id="evidenceSearch" class="search-input" placeholder="Search evidence..." type="search"><select id="evidenceCaseFilter"><option value="all">All investigations</option></select></div>
+          <div id="evidenceGrid" class="evidence-grid"></div>
+        </section>
+
+        <section class="view" id="view-analyzer">
+          <div class="page-heading"><div><div class="eyebrow">FILE INTELLIGENCE</div><h1>Intelligence analyzer<span class="accent">.</span></h1><p>Inspect local file metadata and calculate a SHA-256 digest.</p></div></div>
+          <div class="analyzer-layout"><article class="panel analyzer-drop"><div class="drop-symbol">⌁</div><h2>Analyze a file</h2><p>Select a file to inspect its metadata and generate a cryptographic hash.</p><label class="primary-btn file-label" for="analyzerInput">Choose file</label><input type="file" id="analyzerInput" hidden><div id="analyzerFileName" class="muted-line">No file selected</div></article><article class="panel"><div class="eyebrow">ANALYSIS OUTPUT</div><h2>File report</h2><div id="analysisOutput" class="analysis-output"><div class="empty-state compact"><span>⌁</span><b>Awaiting input</b><small>Select a file to begin analysis.</small></div></div></article></div>
+          <div class="notice warning"><b>Important:</b> Hashes identify file contents; they do not prove whether a file is safe, malicious, genuine or legally admissible.</div>
+        </section>
+
+        <section class="view" id="view-network">
+          <div class="page-heading"><div><div class="eyebrow">RELATIONSHIP INTELLIGENCE</div><h1>Network map<span class="accent">.</span></h1><p>Explore illustrative relationships between cases, evidence and entities.</p></div><button class="secondary-btn" id="randomizeNetwork">↻ Refresh layout</button></div>
+          <article class="panel network-panel"><canvas id="networkCanvas"></canvas><div class="network-legend"><span><i class="dot cyan"></i>Investigation</span><span><i class="dot violet"></i>Evidence</span><span><i class="dot amber"></i>Entity</span></div></article>
+          <div class="notice">Network links are illustrative links generated from the records in this demo. They are not proof of real-world relationships.</div>
+        </section>
+
+        <section class="view" id="view-timeline">
+          <div class="page-heading"><div><div class="eyebrow">EVENT RECONSTRUCTION</div><h1>Timeline engine<span class="accent">.</span></h1><p>Review the chronological sequence of workspace events.</p></div><button class="primary-btn" data-action="new-event">＋ Add event</button></div>
+          <div class="toolbar"><select id="timelineCaseFilter"><option value="all">All investigations</option></select></div><div id="timelineList" class="timeline"></div>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading"><div><div class="eyebrow">DOCUMENTATION</div><h1>Investigation reports<span class="accent">.</span></h1><p>Generate a printable summary from your local workspace records.</p></div><button class="primary-btn" id="generateReport">＋ Generate report</button></div>
+          <div id="reportsContent" class="report-list"></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings<span class="accent">.</span></h1><p>Manage your local workspace and data.</p></div></div>
+          <div class="settings-grid"><article class="panel"><h2>Workspace</h2><div class="setting-row"><div><b>Display name</b><small>Used in the interface</small></div><input id="analystName" value="Analyst" maxlength="32"></div><div class="setting-row"><div><b>Appearance</b><small>Switch between dark and light themes</small></div><button class="secondary-btn" id="settingsTheme">Toggle theme</button></div></article><article class="panel danger-panel"><h2>Data management</h2><p>Your investigations, events and metadata are stored in this browser's local storage. Export a backup before clearing data.</p><div class="button-row"><button class="secondary-btn" id="exportData">↓ Export backup</button><button class="danger-btn" id="clearData">Clear workspace</button></div></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">ORACLE X WORKSPACE</div><h2 id="modalTitle">New investigation</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><form id="caseForm"><label>Investigation title<input id="caseTitle" required maxlength="80" placeholder="e.g. Project Northstar"></label><label>Reference ID<input id="caseRef" maxlength="24" placeholder="e.g. INV-2026-001"></label><label>Description<textarea id="caseDescription" rows="3" maxlength="500" placeholder="Describe the purpose of this simulation..."></textarea></label><label>Risk level<select id="caseRisk"><option>Low</option><option selected>Medium</option><option>High</option></select></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save investigation</button></div></form></div></div>
+  <div class="modal-backdrop" id="eventBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle"><div class="modal-head"><div><div class="eyebrow">EVENT RECONSTRUCTION</div><h2 id="eventModalTitle">Add timeline event</h2></div><button class="icon-btn" id="closeEventModal" aria-label="Close">×</button></div><form id="eventForm"><label>Event title<input id="eventTitle" required maxlength="100" placeholder="e.g. Evidence review completed"></label><label>Investigation<select id="eventCase" required></select></label><label>Event date and time<input id="eventDate" type="datetime-local" required></label><label>Description<textarea id="eventDescription" rows="3" maxlength="500" placeholder="Describe what happened in this simulation..."></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelEventModal">Cancel</button><button class="primary-btn" type="submit">Save event</button></div></form></div></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
